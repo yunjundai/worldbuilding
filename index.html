@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="世界各國代表建築雙語尋寶遊戲，適合小學生的互動學習體驗。
+        World Landmark Buildings Bilingual Map Hunt Game for kids.">
+  <title>世界建築大冒險 | World Landmark Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Feedback Overlay -->
+  <div class="feedback-overlay" id="feedbackOverlay">
+    <span class="feedback-icon" id="feedbackIcon"></span>
+  </div>
+
+  <div id="app">
+
+    <!-- ===== WELCOME SCREEN ===== -->
+    <section class="screen welcome-screen active" id="welcomeScreen">
+      <div class="welcome-globe">🌍</div>
+      <div>
+        <h1 class="welcome-title">世界建築地圖尋寶</h1>
+        <p class="welcome-subtitle">Landmark Map Hunt</p>
+      </div>
+      <p style="color: var(--text-secondary); max-width: 600px; font-size: 0.95rem;">
+        根據提示，在世界地圖上找出正確的建築位置！考驗你的地理與雙語知識。<br>
+        <span style="font-family: var(--font-display); font-size: 0.85rem; opacity: 0.7;">
+          Find the correct landmark on the world map based on the clues!
+        </span>
+      </p>
+      <button class="btn-primary" id="btnStart" onclick="startGame()">
+        開始尋寶 Start Hunting
+      </button>
+    </section>
+
+    <!-- ===== HUNT SCREEN (MAP) ===== -->
+    <section class="screen hunt-screen" id="huntScreen">
+      <!-- Top bar -->
+      <div class="quiz-top-bar">
+        <div class="quiz-stage-label" id="quizStageLabel">🗺️ 尋寶任務 Map Mission</div>
+        <div class="quiz-progress">
+          <div class="progress-dots" id="progressDots"></div>
+        </div>
+        <div class="quiz-score-display" id="quizScoreDisplay">0 分</div>
+      </div>
+
+      <!-- Target Clue Card -->
+      <div class="glass-card clue-card" id="clueCard">
+        <div class="clue-header">目標提示 Target Clue</div>
+        <div class="clue-text-zh" id="clueTextZh"></div>
+        <div class="clue-text-en" id="clueTextEn"></div>
+        <button class="btn-icon play-voice-btn" onclick="playClueVoice()" title="播放語音 Play Voice">🔊</button>
+      </div>
+
+      <!-- Map Container -->
+      <div class="map-container" id="mapContainer">
+        <!-- SVG Map Background -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="World Map" class="world-map-img">
+        <!-- Markers will be injected here by JS -->
+        <div id="mapMarkersLayer" class="map-markers-layer"></div>
+      </div>
+    </section>
+
+    <!-- ===== LANDMARK INFO MODAL ===== -->
+    <div class="modal-overlay" id="infoModal">
+      <div class="glass-card info-modal-content">
+        <h3 class="modal-title">答對了！ Correct!</h3>
+        <div class="info-image-wrapper">
+          <img id="infoImage" src="" alt="Landmark">
+        </div>
+        <div class="info-details">
+          <div class="info-name-zh" id="infoNameZh"></div>
+          <div class="info-name-en" id="infoNameEn">
+            <button class="btn-icon" style="font-size: 1rem; margin-left: 5px;" onclick="playNameVoice()" title="播放語音">🔊</button>
+          </div>
+          <div class="info-location">
+            📍 <span id="infoCountryZh"></span> / <span id="infoCountryEn"></span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextTarget()">下一題 Next Target</button>
+      </div>
+    </div>
+
+    <!-- ===== RESULT SCREEN ===== -->
+    <section class="screen result-screen" id="resultScreen">
+      <div class="glass-card result-card">
+        <div class="result-stars" id="resultStars"></div>
+        <h2 class="result-title" id="resultTitle"></h2>
+        <div class="result-score" id="resultScore"></div>
+        <p class="result-score-label" id="resultScoreLabel"></p>
+        <p class="result-message" id="resultMessage"></p>
+      </div>
+      <div class="result-actions" id="resultActions">
+        <!-- Dynamically filled -->
+      </div>
+    </section>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
